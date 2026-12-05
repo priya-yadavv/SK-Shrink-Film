@@ -1,0 +1,83 @@
+.facilityStories {
+  display: grid;
+  gap: clamp(42px, 6vw, 72px);
+  margin: 0 0 82px;
+}
+
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(280px, 0.88fr);
+  gap: clamp(32px, 6vw, 76px);
+  align-items: center;
+}
+
+.reverse .storyImage {
+  order: 2;
+}
+
+.storyImage {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border: 1px solid #dce4ed;
+  border-radius: 9px;
+  background: #eef3f8;
+  box-shadow: 0 12px 30px #17385f12;
+}
+
+.image {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.45s ease;
+}
+
+.storyImage:hover .image {
+  transform: scale(1.025);
+}
+
+.storyCopy {
+  max-width: 490px;
+}
+
+.storyCopy h2 {
+  margin-bottom: 17px;
+  font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+  line-height: 1.12;
+}
+
+.storyCopy p {
+  max-width: 470px;
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.8;
+}
+
+@media (max-width: 740px) {
+  .facilityStories {
+    gap: 42px;
+    margin-bottom: 58px;
+  }
+
+  .story {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .reverse .storyImage {
+    order: 0;
+  }
+
+  .storyCopy h2 {
+    font-size: clamp(1.8rem, 8vw, 2.25rem);
+  }
+
+  .storyCopy p {
+    font-size: 0.98rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    transition: none;
+  }
+}

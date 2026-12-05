@@ -1,0 +1,1 @@
+The files in this folder are supplied SK Shrink Film company and product photographs, plus the company logo. The three `pvc-*.jpg` catalogue photographs are optimized crops from the supplied product-photo PDF. A standalone factory photograph was not present in the project media; the site leaves labeled placeholders for it.
