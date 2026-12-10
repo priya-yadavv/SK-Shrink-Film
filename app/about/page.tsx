@@ -38,7 +38,7 @@ export default function About(){return <main id="main" className={styles.page}>
 
  <section className={styles.presence} aria-labelledby="presence-heading">
   <div className={`wrap ${styles.presenceGrid}`}>
-   <PhotoFrame src="/images/sk-shrink-film-factory.jpg" alt="SK Shrink Film manufacturing facility exterior in Bahadurgarh, Haryana" caption="SK Shrink Film · Bahadurgarh, Haryana"/>
+   <PhotoFrame src="/images/about-manufacturing-facility.jpeg" alt="SK Shrink Film manufacturing facility exterior in Bahadurgarh, Haryana" caption="SK Shrink Film · Bahadurgarh, Haryana"/>
    <div className={styles.presenceCopy}><h2 id="presence-heading">Our Manufacturing Facility</h2><p>SK Shrink Film operates from its manufacturing facility in Bahadurgarh, Haryana. Our facility is focused on manufacturing quality PVC heat-shrink sleeves to meet the packaging requirements of businesses and industrial customers.</p></div>
   </div>
  </section>
