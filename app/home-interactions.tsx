@@ -1,6 +1,6 @@
 'use client';
 
-import {useRef,type PointerEvent as ReactPointerEvent,type ReactNode} from 'react';
+import {useRef,useState,type PointerEvent as ReactPointerEvent,type ReactNode} from 'react';
 import Link from 'next/link';
 import {ArrowRight,ArrowUpRight,Cog,Factory,Layers3,ShieldCheck,UsersRound} from 'lucide-react';
 import {MotionConfig,motion,useMotionValue,useReducedMotion,useScroll,useSpring,useTransform} from 'motion/react';
@@ -73,6 +73,9 @@ export default function HomeHero(){
 }
 
 export function ProductShowcase({products}:{products:HomeProduct[]}){
+ const [hoveredProduct,setHoveredProduct]=useState<string|null>(null);
+ const [selectedProduct,setSelectedProduct]=useState<string|null>(null);
+ const activeProduct=hoveredProduct??selectedProduct;
  return <MotionConfig reducedMotion="user">
   <motion.section className={`section ${styles.productsSection}`} id="home-products" aria-labelledby="home-products-heading" initial="hidden" whileInView="visible" viewport={{once:true,amount:.08}}>
    <div className="wrap">
@@ -81,12 +84,12 @@ export function ProductShowcase({products}:{products:HomeProduct[]}){
      <p>Quality PVC sleeves engineered for everyday cleaning tools.</p>
     </motion.div>
     <div className={styles.productGrid}>
-     {products.map((product,index)=><motion.article key={product.slug} className={styles.productCard} initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.16}} transition={{duration:.5,delay:index*.055,ease:[.2,.75,.25,1]}}>
+     {products.map((product,index)=>{const isActive=activeProduct===product.slug;return <motion.article key={product.slug} className={styles.productCard} initial={{opacity:0}} whileInView={{opacity:1}} viewport={{once:true,amount:.16}} transition={{opacity:{duration:.5,delay:index*.055,ease:[.2,.75,.25,1]},y:{type:'spring',stiffness:280,damping:24},borderColor:{duration:.25},boxShadow:{duration:.25}}} animate={isActive?{y:-6,borderColor:'#b9cee4',boxShadow:'0 22px 46px rgba(21,47,77,.16)'}:{y:0,borderColor:'#e0e6ed',boxShadow:'0 6px 22px rgba(28,53,83,.04)'}} onHoverStart={()=>{setSelectedProduct(null);setHoveredProduct(product.slug)}} onHoverEnd={()=>setHoveredProduct(null)} onPointerDown={(event)=>{if(event.pointerType!=='mouse'){setHoveredProduct(null);setSelectedProduct(product.slug)}}}>
       <Link className={styles.productCardLink} href={`/products#product-${product.slug}`} aria-label={`View ${product.name} product details`}>
-       <div className={styles.productImageWrap}><PhotoImage className={styles.productImageFrame} imageClassName={styles.productImage} src={product.image} alt={product.alt} sizes="(max-width: 480px) 36vw, (max-width: 740px) 18vw, (max-width: 980px) 21vw, 14vw"/></div>
-       <div className={styles.productCardCopy}><div className={styles.productCardType}>PVC SLEEVE</div><h3>{product.name}</h3><p>{product.description}</p><span className={styles.productDetails}>Explore More <ArrowRight size={15}/></span></div>
+       <div className={styles.productImageWrap}><motion.div className={styles.productImageMotion} animate={isActive?{y:[0,-10,0,10,0]}:{y:0}} transition={isActive?{duration:1.35,repeat:Infinity,ease:'easeInOut'}:{type:'spring',stiffness:240,damping:24}}><PhotoImage className={styles.productImageFrame} imageClassName={styles.productImage} src={product.image} alt={product.alt} sizes="(max-width: 740px) 90vw, (max-width: 980px) 22vw, 16vw"/></motion.div></div>
+       <div className={styles.productCardCopy}><div className={styles.productCardType}>PVC SLEEVE</div><h3>{product.name}</h3><p>{product.description}</p><span className={styles.productDetails}>Explore More <motion.span className={styles.productArrow} animate={isActive?{x:[0,4,0]}:{x:0}} transition={isActive?{duration:1.05,repeat:Infinity,ease:'easeInOut'}:{type:'spring',stiffness:260,damping:24}}><ArrowRight size={16}/></motion.span></span></div>
       </Link>
-     </motion.article>)}
+     </motion.article>})}
     </div>
     <div className={styles.productFooter}><span>Product fit and application can be discussed with our team.</span><Link href="/products">View all products <ArrowRight size={16}/></Link></div>
    </div>

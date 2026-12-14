@@ -11,8 +11,8 @@ const products=[
  {name:'Floor Wiper Rod Sleeve',slug:'floor-wiper-rod-sleeve',image:'/images/home-products/assorted-pvc-sleeves.jpg',alt:'Colorful PVC sleeves arranged together',description:'PVC sleeve option for rods used in floor-wiper assemblies and cleaning-tool production.'},
  {name:'Mop Stick PVC Sleeve',slug:'mop-stick-pvc-sleeve',image:'/images/home-products/multicolor-pvc-sleeves.jpg',alt:'Yellow, white, and green PVC sleeves arranged in a stack',description:'Sleeve-format PVC material intended to cover mop sticks and related cleaning-tool handles.'},
  {name:'PVC Shrink Sleeve',slug:'pvc-shrink-sleeve',image:'/images/home-products/green-pvc-sleeve.jpg',alt:'Green PVC sleeve roll',description:'PVC shrink sleeve for product covering and packaging applications where a sleeve format is preferred.'},
- {name:'PVC Lamination Sleeve',slug:'pvc-lamination-sleeve',image:'/images/home-products/pvc-heat-shrink-film.jpg',alt:'Blue-tinted PVC heat-shrink film rolls',description:'Sleeve-format PVC material for lamination-related covering applications and industrial use.'},
- {name:'PVC Heat Shrink Sleeve',slug:'pvc-heat-shrink-sleeve',image:'/images/home-products/transparent-pvc-sleeves.jpg',alt:'Transparent PVC heat-shrink sleeves arranged in a stack',description:'PVC heat-shrink material placed around a compatible item and heated to form a closer covering.'},
+ {name:'PVC Lamination Sleeve',slug:'pvc-lamination-sleeve',image:'/images/home-products/pvc-lamination-sleeve-color-rolls.jpeg',alt:'Colorful PVC sleeve rolls stacked in layers',description:'Sleeve-format PVC material for lamination-related covering applications and industrial use.'},
+ {name:'PVC Heat Shrink Sleeve',slug:'pvc-heat-shrink-sleeve',image:'/images/home-products/pvc-heat-shrink-sleeve-rolls.jpeg',alt:'Colorful PVC sleeve rolls arranged in a tall stack',description:'PVC heat-shrink material placed around a compatible item and heated to form a closer covering.'},
 ];
 
 export default function Home(){return <main id="main" className={styles.home}>
