@@ -51,10 +51,10 @@
 .productsHeading>p{max-width:440px;margin:13px 0 0;color:#647285;font-size:.95rem;line-height:1.75}
 .productGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .productCard{min-width:0;overflow:hidden;border:1px solid #e0e6ed;border-radius:8px;background:#fff;box-shadow:0 8px 26px rgba(28,53,83,.06);will-change:transform,box-shadow}
-.productCardLink{display:grid;grid-template-columns:minmax(160px,1fr) minmax(0,1fr);min-height:270px;height:100%;color:inherit}
-.productImageWrap{position:relative;min-height:270px;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#fff 0%,#f7f9fb 72%,#eef2f5 100%)}
-.productImageMotion{position:absolute;inset:9px;display:block}
-.productImageFrame{position:absolute;inset:0;display:block;width:100%;height:100%;padding:7px}
+.productCardLink{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);min-height:320px;height:100%;color:inherit}
+.productImageWrap{position:relative;min-height:320px;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#fff 0%,#f7f9fb 72%,#eef2f5 100%)}
+.productImageMotion{position:absolute;inset:0;display:block}
+.productImageFrame{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0}
 .productImage{object-fit:contain!important;object-position:center!important}
 .productCardCopy{display:flex;min-width:0;flex-direction:column;align-items:flex-start;padding:24px 21px 23px;border-left:1px solid #e9edf2}
 .productCardType{margin-bottom:8px;color:#6d7c8e;font-size:.62rem;font-weight:800;letter-spacing:.16em}
@@ -123,8 +123,8 @@
  .heroGrid{grid-template-columns:minmax(0,1fr) minmax(330px,.86fr);gap:38px}
  .hero{min-height:640px}.heroGrid{min-height:640px}
  .productGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .productCardLink{grid-template-columns:minmax(145px,.95fr) minmax(0,1.05fr);min-height:280px}
- .productImageWrap{min-height:280px}
+ .productCardLink{grid-template-columns:minmax(0,.82fr) minmax(0,1fr);min-height:320px}
+ .productImageWrap{min-height:320px}
  .productCardCopy{padding:22px 19px 21px}
  .expertiseGrid{gap:48px}
  .contactLayout{gap:36px}
@@ -145,8 +145,8 @@
  .productsHeading{display:block;margin-bottom:24px}
  .productsHeading>p{margin-top:13px}
  .productGrid{grid-template-columns:1fr;gap:16px}
- .productCardLink{grid-template-columns:1fr;grid-template-rows:minmax(230px,auto) auto;min-height:0}
- .productImageWrap{min-height:230px}
+ .productCardLink{grid-template-columns:1fr;grid-template-rows:minmax(290px,auto) auto;min-height:0}
+ .productImageWrap{min-height:290px}
  .productCardCopy{padding:20px 21px 21px;border-top:1px solid #e9edf2;border-left:0}
  .productCardCopy h3{font-size:1.24rem}
  .productCardCopy p{font-size:.86rem}
@@ -172,8 +172,8 @@
  .heroVisualCaption{right:14px;bottom:14px;left:14px}
  .heroBottomRule{font-size:.47rem;letter-spacing:.11em}
  .productGrid{grid-template-columns:1fr;gap:14px}
- .productCardLink{grid-template-rows:minmax(195px,auto) auto}
- .productImageWrap{min-height:195px}
+ .productCardLink{grid-template-rows:minmax(250px,auto) auto}
+ .productImageWrap{min-height:250px}
  .productCardCopy{padding:18px 18px 19px}
  .expertisePhoto{aspect-ratio:1.05}
  .expertisePhotoLabel{right:12px;bottom:12px;left:12px;align-items:flex-start;flex-direction:column;gap:4px}
