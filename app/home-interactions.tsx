@@ -1,0 +1,124 @@
+'use client';
+
+import {useRef,type PointerEvent as ReactPointerEvent,type ReactNode} from 'react';
+import Link from 'next/link';
+import {ArrowRight,ArrowUpRight,Cog,Factory,Layers3,ShieldCheck,UsersRound} from 'lucide-react';
+import {MotionConfig,motion,useMotionValue,useReducedMotion,useScroll,useSpring,useTransform} from 'motion/react';
+import PhotoImage from './photo-image';
+import styles from './home.module.css';
+
+type HomeProduct={name:string;slug:string;image:string;alt:string;description:string};
+
+function MagneticLink({href,children,className}:{href:string;children:ReactNode;className:string}){
+ const x=useMotionValue(0);
+ const y=useMotionValue(0);
+ const springX=useSpring(x,{stiffness:230,damping:19,mass:.22});
+ const springY=useSpring(y,{stiffness:230,damping:19,mass:.22});
+ function trackPointer(event:ReactPointerEvent<HTMLDivElement>){
+  if(event.pointerType!=='mouse')return;
+  const bounds=event.currentTarget.getBoundingClientRect();
+  x.set((event.clientX-bounds.left-bounds.width/2)*.1);
+  y.set((event.clientY-bounds.top-bounds.height/2)*.12);
+ }
+ function reset(){x.set(0);y.set(0)}
+ return <motion.div className={styles.magneticWrap} style={{x:springX,y:springY}} onPointerMove={trackPointer} onPointerLeave={reset} whileHover={{scale:1.025}} whileTap={{scale:.98}}><Link className={className} href={href}>{children}</Link></motion.div>;
+}
+
+export default function HomeHero(){
+ const heroRef=useRef<HTMLElement>(null);
+ const prefersReducedMotion=useReducedMotion();
+ const {scrollYProgress}=useScroll({target:heroRef,offset:['start start','end start']});
+ const backgroundY=useTransform(scrollYProgress,[0,1],prefersReducedMotion?[0,0]:[0,70]);
+ const x=useMotionValue(0);
+ const y=useMotionValue(0);
+ const rotateY=useSpring(x,{stiffness:100,damping:18,mass:.35});
+ const rotateX=useSpring(y,{stiffness:100,damping:18,mass:.35});
+ function tiltPanel(event:ReactPointerEvent<HTMLDivElement>){
+  if(event.pointerType!=='mouse'||prefersReducedMotion)return;
+  const bounds=event.currentTarget.getBoundingClientRect();
+  const px=(event.clientX-bounds.left)/bounds.width-.5;
+  const py=(event.clientY-bounds.top)/bounds.height-.5;
+  x.set(px*5.5);
+  y.set(py*-4.5);
+ }
+ function resetPanel(){x.set(0);y.set(0)}
+
+ return <MotionConfig reducedMotion="user">
+  <motion.section ref={heroRef} className={styles.hero} aria-labelledby="home-hero-heading">
+   <motion.div className={styles.heroBackdrop} style={{y:backgroundY}}><PhotoImage className={styles.heroBackdropImage} imageClassName={styles.heroBackdropPhoto} src="/images/pvc-machine-floor.jpg" alt="PVC sleeve production machinery inside the SK Shrink Film facility" priority sizes="100vw"/></motion.div>
+   <div className={styles.heroScrim}/>
+   <div className={`wrap ${styles.heroGrid}`}>
+    <div className={styles.heroCopy}>
+     <motion.div className={styles.heroEyebrow} initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:.55,ease:[.2,.75,.25,1]}}><span className={styles.eyebrowMark}/><span>PVC heat-shrink sleeve manufacturing</span></motion.div>
+     <motion.h1 id="home-hero-heading" initial={{opacity:0,y:22}} animate={{opacity:1,y:0}} transition={{duration:.72,delay:.08,ease:[.2,.75,.25,1]}}>Precision Manufacturing.<br/><span>Superior Shrink Solutions.</span></motion.h1>
+     <motion.p className={styles.heroLead} initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.6,delay:.18,ease:[.2,.75,.25,1]}}>SK Shrink Film specializes in PVC heat-shrink sleeves and film, with manufacturing focused on packaging and cleaning-tool applications.</motion.p>
+     <motion.div className={styles.heroActions} initial={{opacity:0,y:15}} animate={{opacity:1,y:0}} transition={{duration:.55,delay:.28,ease:[.2,.75,.25,1]}}>
+      <MagneticLink href="#home-products" className={styles.primaryButton}>Explore Products <ArrowRight size={17}/></MagneticLink>
+      <MagneticLink href="/contact" className={styles.secondaryButton}>Contact Us <ArrowUpRight size={17}/></MagneticLink>
+     </motion.div>
+     <motion.div className={styles.heroFootnote} initial={{opacity:0}} animate={{opacity:1}} transition={{duration:.6,delay:.48}}><span className={styles.heroFootnoteRule}/>Bahadurgarh, Haryana</motion.div>
+    </div>
+    <motion.div className={styles.heroVisual} style={{rotateX,rotateY}} onPointerMove={tiltPanel} onPointerLeave={resetPanel} initial={{opacity:0,x:24,scale:.985}} animate={{opacity:1,x:0,scale:1}} transition={{duration:.8,delay:.16,ease:[.2,.75,.25,1]}}>
+     <div className={styles.heroProductImage}><PhotoImage className={styles.heroProductFrame} imageClassName={styles.heroProductPhoto} src="/images/home-products/assorted-pvc-sleeves.jpg" alt="PVC sleeves arranged together in multiple colors" sizes="(max-width: 740px) 100vw, 48vw" priority/></div>
+     <div className={styles.heroVisualShade}/>
+     <div className={styles.heroVisualTag}><span className={styles.tagDot}/>PVC sleeve production</div>
+     <div className={styles.heroVisualCaption}><span>SK SHRINK FILM</span><strong>Made for your application.</strong></div>
+     <motion.div className={styles.heroOrbit} aria-hidden="true" animate={prefersReducedMotion?undefined:{rotate:360}} transition={{duration:38,repeat:Infinity,ease:'linear'}}><span/><span/><span/></motion.div>
+     <div className={styles.heroCoordinates} aria-hidden="true"><span>INDUSTRIAL</span><span>APPLICATIONS</span></div>
+    </motion.div>
+   </div>
+   <div className={styles.heroBottomRule} aria-hidden="true"><span>01</span><i/><span>PRECISION · MATERIAL · APPLICATION</span></div>
+  </motion.section>
+ </MotionConfig>;
+}
+
+export function ProductShowcase({products}:{products:HomeProduct[]}){
+ return <MotionConfig reducedMotion="user">
+  <motion.section className={`section ${styles.productsSection}`} id="home-products" aria-labelledby="home-products-heading" initial="hidden" whileInView="visible" viewport={{once:true,amount:.08}}>
+   <div className="wrap">
+    <motion.div className={styles.productsHeading} variants={{hidden:{opacity:0,y:18},visible:{opacity:1,y:0,transition:{duration:.55,ease:[.2,.75,.25,1]}}}}>
+     <div><div className="eyebrow">Selected product range <span className={styles.headingIndex}>/ 06</span></div><h2 id="home-products-heading">Sleeves and film, shaped around the work.</h2></div>
+     <p>Explore selected PVC sleeve products and follow through to the product details for your application.</p>
+    </motion.div>
+    <div className={styles.productGrid}>
+     {products.map((product,index)=><motion.article key={product.slug} className={styles.productCard} initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.16}} transition={{duration:.5,delay:index*.055,ease:[.2,.75,.25,1]}} whileHover={{y:-7,rotateX:1.1,rotateY:-1.1}} whileTap={{scale:.985}}>
+      <Link className={styles.productCardLink} href={`/products#product-${product.slug}`} aria-label={`View ${product.name} product details`}>
+       <div className={styles.productImageWrap}><PhotoImage className={styles.productImageFrame} imageClassName={styles.productImage} src={product.image} alt={product.alt} sizes="(max-width: 740px) 90vw, (max-width: 1050px) 45vw, 30vw"/><span className={styles.productImageIndex}>0{index+1}</span><span className={styles.productArrow}><ArrowUpRight size={17}/></span></div>
+       <div className={styles.productCardCopy}><div className={styles.productCardType}>PVC SLEEVE</div><h3>{product.name}</h3><p>{product.description}</p><span className={styles.productDetails}>View product details <ArrowRight size={15}/></span></div>
+      </Link>
+     </motion.article>)}
+    </div>
+    <div className={styles.productFooter}><span>Product fit and application can be discussed with our team.</span><Link href="/products">View all products <ArrowRight size={16}/></Link></div>
+   </div>
+  </motion.section>
+ </MotionConfig>;
+}
+
+const expertise=[
+ {icon:Factory,title:'PVC sleeve specialization',text:'Focused manufacturing of PVC heat-shrink sleeves and film for customer applications.'},
+ {icon:Layers3,title:'Application-led products',text:'Sleeve options for packaging and cleaning-tool products, including rods and handles.'},
+ {icon:ShieldCheck,title:'Quality-minded process',text:'Careful attention to product quality and consistency throughout manufacturing.'},
+ {icon:UsersRound,title:'Customer-focused support',text:'A direct conversation about intended use helps us share relevant product details.'},
+];
+
+export function HomeExpertise(){
+ const sectionRef=useRef<HTMLElement>(null);
+ const prefersReducedMotion=useReducedMotion();
+ const {scrollYProgress}=useScroll({target:sectionRef,offset:['start end','end start']});
+ const imageY=useTransform(scrollYProgress,[0,1],prefersReducedMotion?[0,0]:[24,-24]);
+ return <MotionConfig reducedMotion="user">
+  <motion.section ref={sectionRef} className={styles.expertiseSection} aria-labelledby="home-expertise-heading" initial="hidden" whileInView="visible" viewport={{once:true,amount:.12}}>
+   <div className={`wrap ${styles.expertiseGrid}`}>
+    <motion.div className={styles.expertisePhoto} variants={{hidden:{opacity:0,x:-18},visible:{opacity:1,x:0,transition:{duration:.65,ease:[.2,.75,.25,1]}}}}>
+     <motion.div className={styles.expertisePhotoInner} style={{y:imageY}}><PhotoImage className={styles.expertisePhotoFrame} imageClassName={styles.expertisePhotoImage} src="/images/factory-production-machinery.jpeg" alt="PVC sleeve manufacturing machinery at the SK Shrink Film facility" sizes="(max-width: 740px) 100vw, 48vw"/></motion.div>
+     <div className={styles.expertisePhotoLabel}><span>MANUFACTURING</span><strong>Bahadurgarh, Haryana</strong></div>
+     <motion.div className={styles.expertiseSeal} aria-hidden="true" animate={prefersReducedMotion?undefined:{rotate:-360}} transition={{duration:46,repeat:Infinity,ease:'linear'}}><Cog size={29} strokeWidth={1.2}/><span>PROCESS<br/>FOCUSED</span></motion.div>
+    </motion.div>
+    <div className={styles.expertiseCopy}>
+     <motion.div variants={{hidden:{opacity:0,y:16},visible:{opacity:1,y:0,transition:{duration:.55}}}}><div className="eyebrow">Manufacturing expertise</div><h2 id="home-expertise-heading">A focused approach to PVC sleeve production.</h2><p className={styles.expertiseIntro}>From PVC heat-shrink sleeve manufacturing to customer-specific application discussions, our work is centered on the material and the product it needs to serve.</p></motion.div>
+     <div className={styles.expertiseList}>{expertise.map((item,index)=>{const Icon=item.icon;return <motion.article key={item.title} className={styles.expertiseItem} variants={{hidden:{opacity:0,y:14},visible:{opacity:1,y:0,transition:{duration:.45,delay:.07*index}}}}><span className={styles.expertiseIcon}><Icon size={19} strokeWidth={1.7}/></span><div><h3>{item.title}</h3><p>{item.text}</p></div></motion.article>})}</div>
+    </div>
+   </div>
+  </motion.section>
+ </MotionConfig>;
+}
