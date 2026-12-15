@@ -50,14 +50,13 @@
 .productsHeading h2{max-width:650px;margin:0;color:#172b40;font:700 clamp(2.15rem,4vw,3.35rem)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.035em}
 .productsHeading>p{max-width:440px;margin:13px 0 0;color:#647285;font-size:.95rem;line-height:1.75}
 .productGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.productCard{min-width:0;overflow:hidden;border:1px solid #e0e6ed;border-radius:8px;background:#fff;box-shadow:0 8px 26px rgba(28,53,83,.06);will-change:transform,box-shadow}
+.productCard{min-width:0;overflow:visible;border:1px solid #e0e6ed;border-radius:8px;background:#fff;box-shadow:0 8px 26px rgba(28,53,83,.06);will-change:transform,box-shadow}
 .productCardLink{display:grid;grid-template-columns:40% minmax(0,1fr);align-items:stretch;min-height:190px;height:100%;color:inherit}
-.productImageWrap{position:relative;min-width:0;min-height:190px;height:100%;overflow:hidden;background:#f5f7f9}
+.productImageWrap{position:relative;min-width:0;min-height:190px;height:100%;overflow:visible;background:#f5f7f9}
 .productImageMotion{position:absolute;inset:0;display:block}
-.productImageFrame{position:absolute;inset:0;display:block;width:100%;height:100%;min-width:0;max-width:none;flex:none;padding:0}
-.productImage{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important}
+.productImageFrame{position:absolute;inset:0;display:block;width:100%;height:100%;min-width:0;max-width:none;flex:none;overflow:visible!important;padding:0}
+.productImage{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:contain!important;object-position:center!important}
 .productCardCopy{display:flex;min-width:0;flex-direction:column;align-items:flex-start;justify-content:center;padding:15px 17px;border-left:1px solid #e9edf2}
-.productCardType{margin-bottom:8px;color:#6d7c8e;font-size:.62rem;font-weight:800;letter-spacing:.16em}
 .productCardCopy h3{margin:0 0 8px;color:#213449;font:700 1.08rem/1.2 Georgia,'Times New Roman',serif;letter-spacing:-.02em}
 .productCardCopy p{margin:0;color:#667386;font-size:.79rem;line-height:1.52}
 .productDetails{display:inline-flex;align-items:center;gap:8px;margin-top:11px;color:#1456b8;font-size:.76rem;font-weight:800}
