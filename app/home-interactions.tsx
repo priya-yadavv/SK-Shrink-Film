@@ -2,7 +2,7 @@
 
 import {useRef,useState,type PointerEvent as ReactPointerEvent,type ReactNode} from 'react';
 import Link from 'next/link';
-import {ArrowRight,ArrowUpRight,CalendarDays,Cog,Factory,Globe2,Layers3,ShieldCheck,UsersRound,UserRound} from 'lucide-react';
+import {ArrowRight,ArrowUpRight,Cog,Factory,Layers3,ShieldCheck,UsersRound} from 'lucide-react';
 import {MotionConfig,motion,useMotionValue,useReducedMotion,useScroll,useSpring,useTransform} from 'motion/react';
 import PhotoImage from './photo-image';
 import styles from './home.module.css';
@@ -126,21 +126,62 @@ export function HomeExpertise(){
 }
 
 const companyHighlights=[
- {icon:Factory,title:'Nature of Business',detail:'Manufacturer & Supplier'},
- {icon:UsersRound,title:'Number of Employees',detail:'6–20 Employees'},
- {icon:CalendarDays,title:'Year of Establishment',detail:'2026'},
- {icon:Globe2,title:'Market Covered',detail:'Pan India'},
- {icon:UserRound,title:'Name of CEO',detail:'Mr. Pritom Yadav'},
+ {title:'Nature of Business',detail:'Manufacturer & Supplier'},
+ {title:'Number of Employees',detail:'6–20 Employees'},
+ {title:'Year of Establishment',detail:'2026'},
+ {title:'Market Covered',detail:'Pan India'},
+ {title:'Name of CEO',detail:'Mr. Pritom Yadav'},
 ];
+
+function GlimpseIllustration({index}:{index:number}){
+ const artClass=[styles.factoryArt,styles.peopleArt,styles.calendarArt,styles.globeArt,styles.ceoArt][index];
+ if(index===0)return <svg className={`${styles.glimpseIllustration} ${artClass}`} viewBox="0 0 180 120" fill="none" aria-hidden="true">
+  <path d="M20 91V53l35 18V51l35 20V35h53v56H20Z" fill="#edf5ff" stroke="var(--deep)" strokeWidth="3" strokeLinejoin="round"/>
+  <path d="M90 35V19h42v16M101 19V9h12v10" stroke="var(--blue)" strokeWidth="3" strokeLinejoin="round"/>
+  <path d="M29 83V72h13v11m9 0V72h13v11m39 0V55h12v28m12 0V55h12v28" stroke="var(--blue)" strokeWidth="2.5"/>
+  <path d="M18 98h143" stroke="var(--deep)" strokeWidth="3" strokeLinecap="round"/>
+  <g className={styles.factoryGear}><circle cx="146" cy="91" r="11" fill="#fff" stroke="var(--blue)" strokeWidth="2.5"/><path d="M146 83v16m-8-8h16m-13-5 10 10m0-10-10 10" stroke="var(--blue)" strokeWidth="2"/></g>
+  <path d="M13 105h154" stroke="var(--deep)" strokeWidth="3" strokeLinecap="round"/><circle cx="31" cy="105" r="5" fill="#fff" stroke="var(--blue)" strokeWidth="2"/><circle cx="151" cy="105" r="5" fill="#fff" stroke="var(--blue)" strokeWidth="2"/>
+  <g className={styles.factoryPackage}><rect x="73" y="88" width="17" height="14" rx="2" fill="#a8ccff" stroke="var(--deep)" strokeWidth="2"/><path d="M81.5 89v12" stroke="#fff" strokeWidth="1.5"/></g>
+ </svg>;
+ if(index===1)return <svg className={`${styles.glimpseIllustration} ${artClass}`} viewBox="0 0 180 120" fill="none" aria-hidden="true">
+  <path d="M22 108v-4c0-16 10-26 25-26s25 10 25 26v4M65 108v-7c0-18 10-29 25-29s25 11 25 29v7m-1 0v-4c0-16 10-26 25-26s25 10 25 26v4" fill="#edf5ff" stroke="var(--deep)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+  <g className={styles.personLeft}><circle cx="47" cy="44" r="15" fill="#a8ccff" stroke="var(--deep)" strokeWidth="3"/><path d="M28 74c3-10 10-15 19-15 7 0 13 3 17 9" stroke="var(--blue)" strokeWidth="3" strokeLinecap="round"/></g>
+  <g className={styles.personCenter}><circle cx="90" cy="33" r="17" fill="#dcecff" stroke="var(--deep)" strokeWidth="3"/><path d="M72 66c4-10 10-15 18-15s15 5 19 15" stroke="var(--blue)" strokeWidth="3" strokeLinecap="round"/></g>
+  <g className={styles.personRight}><circle cx="133" cy="44" r="15" fill="#a8ccff" stroke="var(--deep)" strokeWidth="3"/><path d="M116 68c4-6 10-9 17-9 9 0 16 5 19 15" stroke="var(--blue)" strokeWidth="3" strokeLinecap="round"/></g>
+ </svg>;
+ if(index===2)return <svg className={`${styles.glimpseIllustration} ${artClass}`} viewBox="0 0 180 120" fill="none" aria-hidden="true">
+  <rect x="42" y="18" width="96" height="91" rx="9" fill="#fff" stroke="var(--deep)" strokeWidth="3"/>
+  <path d="M43 42h94" stroke="var(--deep)" strokeWidth="3"/><path d="M66 11v17m48-17v17" stroke="var(--blue)" strokeWidth="5" strokeLinecap="round"/>
+  <path d="M57 56h16m13 0h16m13 0h10M57 72h16m13 0h16m13 0h10M57 88h16m13 0h16m13 0h10" stroke="#a8ccff" strokeWidth="5" strokeLinecap="round"/>
+  <text x="90" y="103" textAnchor="middle" fill="var(--deep)" fontFamily="Arial, sans-serif" fontSize="15" fontWeight="700">2026</text>
+  <g className={styles.calendarPage}><path d="M47 44h86v13H47z" fill="#dcecff"/><path d="M48 45h83v11H48z" fill="#a8ccff"/></g>
+ </svg>;
+ if(index===3)return <svg className={`${styles.glimpseIllustration} ${artClass}`} viewBox="0 0 180 120" fill="none" aria-hidden="true">
+  <circle cx="90" cy="60" r="46" fill="#edf5ff" stroke="var(--deep)" strokeWidth="3"/>
+  <path d="M44 60h92M90 14c15 13 23 29 23 46s-8 33-23 46M90 14C75 27 67 43 67 60s8 33 23 46" stroke="var(--blue)" strokeWidth="2.4" strokeLinecap="round"/>
+  <path d="M52 39c12 8 25 12 38 12s26-4 38-12M52 81c12-8 25-12 38-12s26 4 38 12" stroke="#82b3ff" strokeWidth="2" strokeLinecap="round"/>
+  <g className={styles.globeMeridians}><ellipse cx="90" cy="60" rx="14" ry="45" stroke="var(--deep)" strokeWidth="1.8" strokeDasharray="4 5" opacity=".75"/></g>
+  <path d="M28 97c20 11 42 16 62 16s42-5 62-16" stroke="#a8ccff" strokeWidth="2" strokeLinecap="round"/>
+ </svg>;
+ return <svg className={`${styles.glimpseIllustration} ${artClass}`} viewBox="0 0 180 120" fill="none" aria-hidden="true">
+  <path d="M37 110v-9c0-18 14-31 32-31h43c18 0 31 13 31 31v9" fill="#edf5ff" stroke="var(--deep)" strokeWidth="3" strokeLinecap="round"/>
+  <path d="m66 76 25 24 24-24m-36 34 12-20 12 20" stroke="var(--blue)" strokeWidth="2.5" strokeLinejoin="round"/>
+  <g className={styles.ceoHead}><path d="M62 43c-2-17 8-31 27-31 18 0 29 13 27 31-1 13-8 22-18 27l-9 2-10-3c-10-5-16-14-17-26Z" fill="#dcecff" stroke="var(--deep)" strokeWidth="3" strokeLinejoin="round"/>
+  <path d="M62 39c2-19 12-29 27-29 13 0 22 7 26 19-7-3-12-8-15-13-8 9-19 14-38 13" fill="#a8ccff" stroke="var(--deep)" strokeWidth="3" strokeLinejoin="round"/>
+  <path d="M74 43h7m15 0h7m-15 4v7m-6 7c4 3 9 3 13 0" stroke="var(--deep)" strokeWidth="2" strokeLinecap="round"/></g>
+  <path d="M57 100h67" stroke="#82b3ff" strokeWidth="2.5" strokeLinecap="round"/>
+  <path d="M86 76h8v20h-8z" fill="#a8ccff" stroke="var(--deep)" strokeWidth="2"/>
+ </svg>;
+}
 
 export function CompanyGlimpse(){
  return <section className={styles.glimpseSection} aria-labelledby="company-glimpse-heading">
   <div className={`wrap ${styles.glimpseWrap}`}>
    <div className={styles.glimpseHeading}><span className={styles.glimpseEyebrow}>SK Shrink Film</span><h2 id="company-glimpse-heading">Glimpse of Our Company</h2></div>
    <div className={styles.glimpseGrid}>
-    {companyHighlights.map(({icon:Icon,title,detail},index)=><article className={styles.glimpseItem} key={title}>
-     <span className={`${styles.glimpseIcon} ${styles[`glimpseMotion${index+1}`]}`} aria-hidden="true">
-      {index===1?<svg className={styles.glimpsePeople} viewBox="0 0 72 56" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><g className={styles.glimpsePeopleLeft}><circle cx="16" cy="15" r="5"/><path d="M6 43v-3c0-6 4-10 10-10 3 0 5.5 1 7.2 3"/></g><g className={styles.glimpsePeopleCenter}><circle cx="36" cy="12" r="6"/><path d="M23 44v-4c0-7 5-12 13-12s13 5 13 12v4"/></g><g className={styles.glimpsePeopleRight}><circle cx="56" cy="15" r="5"/><path d="M66 43v-3c0-6-4-10-10-10-3 0-5.5 1-7.2 3"/></g></svg>:<Icon size={46} strokeWidth={1.45}/>}<i/></span>
+    {companyHighlights.map(({title,detail},index)=><article className={styles.glimpseItem} key={title}>
+     <span className={styles.glimpseArtWrap} aria-hidden="true"><GlimpseIllustration index={index}/></span>
      <h3>{title}</h3><p>{detail}</p>
     </article>)}
    </div>
