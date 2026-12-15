@@ -2,7 +2,7 @@
 
 import {useRef,useState,type PointerEvent as ReactPointerEvent,type ReactNode} from 'react';
 import Link from 'next/link';
-import {ArrowRight,ArrowUpRight,Building2,CalendarDays,Cog,Factory,Globe2,Layers3,ShieldCheck,UsersRound,UserRound} from 'lucide-react';
+import {ArrowRight,ArrowUpRight,CalendarDays,Cog,Factory,Globe2,Layers3,ShieldCheck,UsersRound,UserRound} from 'lucide-react';
 import {MotionConfig,motion,useMotionValue,useReducedMotion,useScroll,useSpring,useTransform} from 'motion/react';
 import PhotoImage from './photo-image';
 import styles from './home.module.css';
@@ -126,7 +126,7 @@ export function HomeExpertise(){
 }
 
 const companyHighlights=[
- {icon:Building2,title:'Nature of Business',detail:'Manufacturer & Supplier'},
+ {icon:Factory,title:'Nature of Business',detail:'Manufacturer & Supplier'},
  {icon:UsersRound,title:'Number of Employees',detail:'6–20 Employees'},
  {icon:CalendarDays,title:'Year of Establishment',detail:'2026'},
  {icon:Globe2,title:'Market Covered',detail:'Pan India'},
@@ -139,7 +139,8 @@ export function CompanyGlimpse(){
    <div className={styles.glimpseHeading}><span className={styles.glimpseEyebrow}>SK Shrink Film</span><h2 id="company-glimpse-heading">Glimpse of Our Company</h2></div>
    <div className={styles.glimpseGrid}>
     {companyHighlights.map(({icon:Icon,title,detail},index)=><article className={styles.glimpseItem} key={title}>
-     <span className={`${styles.glimpseIcon} ${styles[`glimpseMotion${index+1}`]}`} aria-hidden="true"><Icon size={42} strokeWidth={1.45}/><i/></span>
+     <span className={`${styles.glimpseIcon} ${styles[`glimpseMotion${index+1}`]}`} aria-hidden="true">
+      {index===1?<svg className={styles.glimpsePeople} viewBox="0 0 72 56" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><g className={styles.glimpsePeopleLeft}><circle cx="16" cy="15" r="5"/><path d="M6 43v-3c0-6 4-10 10-10 3 0 5.5 1 7.2 3"/></g><g className={styles.glimpsePeopleCenter}><circle cx="36" cy="12" r="6"/><path d="M23 44v-4c0-7 5-12 13-12s13 5 13 12v4"/></g><g className={styles.glimpsePeopleRight}><circle cx="56" cy="15" r="5"/><path d="M66 43v-3c0-6-4-10-10-10-3 0-5.5 1-7.2 3"/></g></svg>:<Icon size={46} strokeWidth={1.45}/>}<i/></span>
      <h3>{title}</h3><p>{detail}</p>
     </article>)}
    </div>

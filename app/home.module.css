@@ -94,26 +94,35 @@
 .glimpseSection{position:relative;padding:78px 0 82px;background:#fff;color:#253344}
 .glimpseWrap{position:relative}
 .glimpseHeading{margin:0 0 43px;text-align:center}
-.glimpseEyebrow{display:block;margin-bottom:10px;color:#8b6e62;font-size:.66rem;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
-.glimpseHeading h2{margin:0;color:#561c24;font:700 clamp(2rem,3.6vw,2.85rem)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.035em}
+.glimpseEyebrow{display:block;margin-bottom:10px;color:var(--blue);font-size:.66rem;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
+.glimpseHeading h2{margin:0;color:#172435;font:700 clamp(2rem,3.6vw,2.85rem)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.035em}
 .glimpseGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(18px,3vw,42px);align-items:start}
 .glimpseItem{min-width:0;text-align:center}
-.glimpseIcon{position:relative;display:grid;width:82px;height:82px;place-items:center;margin:0 auto 18px;color:#561c24;filter:drop-shadow(0 8px 12px rgba(86,28,36,.13));isolation:isolate}
-.glimpseIcon:before{position:absolute;z-index:-1;inset:7px;content:"";border-radius:50%;background:radial-gradient(circle,#c7b7a355 0%,#c7b7a31c 52%,transparent 73%)}
-.glimpseIcon i{position:absolute;right:11px;top:10px;width:9px;height:9px;border-radius:50%;background:#c7b7a3;box-shadow:0 0 0 4px #c7b7a333}
-.glimpseItem h3{margin:0 0 7px;color:#342a2a;font:700 1rem/1.3 Georgia,'Times New Roman',serif}
-.glimpseItem p{margin:0;color:#756a68;font-size:.88rem;line-height:1.5}
-.glimpseItem:hover .glimpseIcon{color:#7a313b;filter:drop-shadow(0 10px 15px rgba(86,28,36,.22))}
-.glimpseMotion1{animation:glimpseDrift 4.8s ease-in-out infinite}
+.glimpseIcon{position:relative;display:grid;width:88px;height:88px;place-items:center;margin:0 auto 18px;color:var(--deep);filter:drop-shadow(0 8px 13px rgba(7,59,131,.12));isolation:isolate;transition:color .25s,filter .25s}
+.glimpseIcon:before{position:absolute;z-index:-1;inset:5px;content:"";border-radius:50%;background:radial-gradient(circle,#dcecff 0%,#edf5ff 48%,transparent 73%)}
+.glimpseIcon i{position:absolute;right:10px;top:9px;width:9px;height:9px;border-radius:50%;background:#82b3ff;box-shadow:0 0 0 4px #82b3ff2b}
+.glimpseItem h3{margin:0 0 7px;color:#172435;font:700 1rem/1.3 Georgia,'Times New Roman',serif}
+.glimpseItem p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.5}
+.glimpseItem:hover .glimpseIcon{color:var(--blue);filter:drop-shadow(0 10px 15px rgba(20,86,184,.2))}
+.glimpseMotion1{animation:glimpseMachine 7s ease-in-out infinite}
 .glimpseMotion2{animation:glimpseRise 4.2s ease-in-out infinite}
 .glimpseMotion3{animation:glimpseTurn 6.5s ease-in-out infinite}
-.glimpseMotion4{animation:glimpseOrbit 5.7s ease-in-out infinite}
+.glimpseMotion3 i{animation:glimpseDate 3.5s ease-in-out infinite}
+.glimpseMotion4 svg{animation:glimpseGlobe 28s linear infinite}
 .glimpseMotion5{animation:glimpseNod 4.5s ease-in-out infinite}
-@keyframes glimpseDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.glimpsePeople{width:58px;height:46px;overflow:visible}
+.glimpsePeopleLeft{animation:glimpsePersonLeft 3.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.glimpsePeopleCenter{animation:glimpsePersonCenter 3.9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.glimpsePeopleRight{animation:glimpsePersonRight 3.7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes glimpseMachine{0%,100%{transform:rotate(0)}50%{transform:rotate(1.5deg)}}
 @keyframes glimpseRise{0%,100%{transform:translateY(1px)}50%{transform:translateY(-4px)}}
-@keyframes glimpseTurn{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}
-@keyframes glimpseOrbit{0%,100%{transform:translateX(0) rotate(-2deg)}50%{transform:translateX(3px) rotate(2deg)}}
-@keyframes glimpseNod{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-2deg)}}
+@keyframes glimpseTurn{0%,100%{transform:rotate(0)}50%{transform:rotate(1.5deg)}}
+@keyframes glimpseDate{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+@keyframes glimpseGlobe{to{transform:rotate(360deg)}}
+@keyframes glimpseNod{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes glimpsePersonLeft{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes glimpsePersonCenter{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes glimpsePersonRight{0%,100%{transform:translateY(-1px)}50%{transform:translateY(1px)}}
 
 /* Contact and closing action */
 .contactSection{padding:88px 0;background:#fff}
@@ -182,7 +191,7 @@
  .glimpseHeading{margin-bottom:34px}
  .glimpseGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 18px}
  .glimpseItem:last-child{grid-column:auto}
- .glimpseIcon{width:74px;height:74px;margin-bottom:13px}
+ .glimpseIcon{width:78px;height:78px;margin-bottom:13px}
  .expertiseGrid{grid-template-columns:1fr;gap:33px}
  .expertisePhoto{aspect-ratio:1.25}
  .expertisePhotoInner{inset:-17px 0}
@@ -217,6 +226,6 @@
  .contactCompany,.contactItem{min-height:0;padding:15px}
 }
 @media(prefers-reduced-motion:reduce){
- .heroOrbit,.expertiseSeal,.glimpseIcon{animation:none!important}
+ .heroOrbit,.expertiseSeal,.glimpseIcon,.glimpseIcon svg,.glimpseMotion3 i,.glimpsePeopleLeft,.glimpsePeopleCenter,.glimpsePeopleRight{animation:none!important}
  .contactButton,.primaryButton,.secondaryButton{transition:none!important}
 }
