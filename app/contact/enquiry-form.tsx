@@ -63,7 +63,7 @@ export default function EnquiryForm() {
         </div>
         <div className="field">
           <label htmlFor="requirement">Product requirement *</label>
-          <input id="requirement" name="requirement" required defaultValue={product} maxLength={160} placeholder="Plain PVC heat-shrink sleeves" />
+          <input id="requirement" name="requirement" required defaultValue={product} maxLength={160} placeholder="Plain PVC Heat Shrink Sleeves" />
         </div>
         <div className="field">
           <label htmlFor="quantity">Required quantity</label>
