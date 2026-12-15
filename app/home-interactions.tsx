@@ -80,14 +80,14 @@ export function ProductShowcase({products}:{products:HomeProduct[]}){
   <motion.section className={`section ${styles.productsSection}`} id="home-products" aria-labelledby="home-products-heading" initial="hidden" whileInView="visible" viewport={{once:true,amount:.08}}>
    <div className="wrap">
     <motion.div className={styles.productsHeading} variants={{hidden:{opacity:0,y:18},visible:{opacity:1,y:0,transition:{duration:.55,ease:[.2,.75,.25,1]}}}}>
-     <div><div className="eyebrow">Selected product range</div><h2 id="home-products-heading">Around the Work</h2></div>
+     <div><h2 id="home-products-heading">Our Product Range</h2></div>
      <p>Quality PVC sleeves engineered for everyday cleaning tools.</p>
     </motion.div>
     <div className={styles.productGrid}>
      {products.map((product,index)=>{const isActive=activeProduct===product.slug;return <motion.article key={product.slug} className={styles.productCard} initial={{opacity:0}} whileInView={{opacity:1}} viewport={{once:true,amount:.16}} transition={{opacity:{duration:.5,delay:index*.055,ease:[.2,.75,.25,1]},y:{type:'spring',stiffness:280,damping:24},borderColor:{duration:.25},boxShadow:{duration:.25}}} animate={isActive?{y:-6,borderColor:'#b9cee4',boxShadow:'0 22px 46px rgba(21,47,77,.16)'}:{y:0,borderColor:'#e0e6ed',boxShadow:'0 6px 22px rgba(28,53,83,.04)'}} onHoverStart={()=>{setSelectedProduct(null);setHoveredProduct(product.slug)}} onHoverEnd={()=>setHoveredProduct(null)} onPointerDown={(event)=>{if(event.pointerType!=='mouse'){setHoveredProduct(null);setSelectedProduct(product.slug)}}}>
       <Link className={styles.productCardLink} href={`/products#product-${product.slug}`} aria-label={`View ${product.name} product details`}>
        <div className={styles.productImageWrap}><motion.div className={styles.productImageMotion} animate={isActive?{y:[0,-10,0,10,0]}:{y:0}} transition={isActive?{duration:1.35,repeat:Infinity,ease:'easeInOut'}:{type:'spring',stiffness:240,damping:24}}><PhotoImage className={styles.productImageFrame} imageClassName={styles.productImage} src={product.image} alt={product.alt} sizes="(max-width: 740px) 90vw, (max-width: 980px) 22vw, 16vw"/></motion.div></div>
-       <div className={styles.productCardCopy}><div className={styles.productCardType}>PVC SLEEVE</div><h3>{product.name}</h3><p>{product.description}</p><span className={styles.productDetails}>Explore More <motion.span className={styles.productArrow} animate={isActive?{x:[0,4,0]}:{x:0}} transition={isActive?{duration:1.05,repeat:Infinity,ease:'easeInOut'}:{type:'spring',stiffness:260,damping:24}}><ArrowRight size={16}/></motion.span></span></div>
+       <div className={styles.productCardCopy}><h3>{product.name}</h3><p>{product.description}</p><span className={styles.productDetails}>Explore More <motion.span className={styles.productArrow} animate={isActive?{x:[0,4,0]}:{x:0}} transition={isActive?{duration:1.05,repeat:Infinity,ease:'easeInOut'}:{type:'spring',stiffness:260,damping:24}}><ArrowRight size={16}/></motion.span></span></div>
       </Link>
      </motion.article>})}
     </div>
